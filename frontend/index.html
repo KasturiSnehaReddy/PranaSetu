@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prana-Setu</title>
+    <link rel="shortcut icon" href="./icon.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="public/css/index.css" />
+  </head>
+
+  <body>
+    <div id="loader">
+      <h1>PRANA-SETU</h1>
+      <h1>OUR AI</h1>
+      <h1>FOR YOUR LIFE</h1>
+    </div>
+    <div id="fixed-image"></div>
+    <div id="main">
+      <!-- Hero Page -->
+      <div id="page1">
+        <div id="nav">
+          <div id="navLeft">
+            <img src="public/Images/logo.svg" alt="" height="68px" />
+          </div>
+          <div class="navRight">
+            <div class="links">
+              <a href="#">Detect <i class="ri-radar-line"></i></a>
+              <a href="#">Donate <i class="ri-hand-heart-line"></i></a>
+              <a href="#">
+                Contact_Us <i class="ri-customer-service-line"></i
+              ></a>
+              <a id="getStarted" href="login.html">Get Started</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-content">
+            <h1 class="hero-headline">
+              Best Online Mental Health Detection & Support Platform
+            </h1>
+            <p class="hero-subheadline">
+              An ML powered detector that can scan public social media posts to
+              flag users who may be at severe risk of self-harm, using both
+              their words and images.
+            </p>
+            <a href="login.html" class="btn-hero">Get Started For Free</a>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <p class="stat-label">
+                  Providers from over 180 countries worldwide
+                </p>
+                <h3 class="stat-value">1.2M+</h3>
+              </div>
+              <div class="stat-item">
+                <p class="stat-label">Minutes of telemedicine sessions</p>
+                <h3 class="stat-value">7.0B</h3>
+              </div>
+              <div class="stat-item">
+                <p class="stat-label">
+                  Of healthcare value delivered through doxy.
+                </p>
+                <h3 class="stat-value">$4B+</h3>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <canvas id="hero-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- PAGE 2  -->
+      <div id="page2">
+        <div id="moving-text">
+          <div class="con">
+            <h1>SEE</h1>
+            <div id="gola"></div>
+            <h1>DETECT</h1>
+            <div id="gola"></div>
+            <h1>RESPOND</h1>
+            <div id="gola"></div>
+          </div>
+          <div class="con">
+            <h1>SEE</h1>
+            <div id="gola"></div>
+            <h1>DETECT</h1>
+            <div id="gola"></div>
+            <h1>RESPOND</h1>
+            <div id="gola"></div>
+          </div>
+          <div class="con">
+            <h1>SEE</h1>
+            <div id="gola"></div>
+            <h1>DETECT</h1>
+            <div id="gola"></div>
+            <h1>RESPOND</h1>
+            <div id="gola"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Access the process -->
+      <div id="page3">
+        <div class="process-container">
+          <div class="process-left">
+            <h2 class="process-title">
+              Allow me to explain the functioning process
+            </h2>
+            <div class="process-steps">
+              <div class="process-step" data-step="account">
+                <div class="step-header">
+                  <div class="step-indicator"></div>
+                  <h3 class="step-title">Create a account</h3>
+                </div>
+                <p class="step-description">
+                  Create your personal account by providing basic information
+                  such as name, email, and password to get started.
+                </p>
+              </div>
+
+              <div class="process-step" data-step="assessment">
+                <div class="step-header">
+                  <div class="step-indicator"></div>
+                  <h3 class="step-title">Submit Post</h3>
+                </div>
+                <p class="step-description">
+                  Share the post data i.e Image and Caption that you want to get
+                  analyzed for mental health assessment.
+                </p>
+              </div>
+
+              <div class="process-step" data-step="consultation">
+                <div class="step-header">
+                  <div class="step-indicator"></div>
+                  <h3 class="step-title">Get Results</h3>
+                </div>
+                <p class="step-description">
+                  After analysis, receive a detailed report on the mental health
+                  status derived from your post, along with recommended next
+                  steps.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-right">
+            <div class="process-info">
+              <p>
+                Our platform is designed to guide you seamlessly through each
+                step, from the moment you log in to the final outcome. Through
+                intuitive interfaces and user-friendly interactions, you'll be
+                able to access personalized resources.
+              </p>
+            </div>
+
+            <div class="signup-card">
+              <div class="signup-header">
+                <div class="signup-logo">
+                  <i class="ri-user-fill"></i>
+                  <span>Prana-Setu</span>
+                </div>
+              </div>
+
+              <div class="signup-content" id="signupContent">
+                <h3 class="signup-title">Create a account</h3>
+                <p class="signup-subtitle">
+                  Complete a free online psychological assessment to learn more
+                  about your symptoms.
+                </p>
+
+                <div class="step-image-container">
+                  <img
+                    src="public/Images/login.png"
+                    alt="Create Account"
+                    class="step-image"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="page4">
+        <div class="serve-container">
+          <h2 class="serve-title">Who We Serve</h2>
+          <p class="serve-subtitle">
+            Empowering organizations to detect risk early and deliver timely
+            support
+          </p>
+
+          <div class="serve-grid">
+            <div class="serve-card">
+              <div class="serve-icon">
+                <i class="ri-hospital-line"></i>
+              </div>
+              <h3 class="serve-card-title">Hospitals & Clinics</h3>
+              <p class="serve-card-description">
+                Strengthen risk triage for earlier intervention.
+              </p>
+            </div>
+
+            <div class="serve-card">
+              <div class="serve-icon">
+                <i class="ri-customer-service-2-line"></i>
+              </div>
+              <h3 class="serve-card-title">Crisis Helplines</h3>
+              <p class="serve-card-description">
+                Flag cases needing urgent attention for counselors.
+              </p>
+            </div>
+
+            <div class="serve-card">
+              <div class="serve-icon">
+                <i class="ri-line-chart-line"></i>
+              </div>
+              <h3 class="serve-card-title">Research Teams</h3>
+              <p class="serve-card-description">
+                Enable population-level analytics under strict ethics.
+              </p>
+            </div>
+
+            <div class="serve-card">
+              <div class="serve-icon">
+                <i class="ri-team-line"></i>
+              </div>
+              <h3 class="serve-card-title">NGO Partners</h3>
+              <p class="serve-card-description">
+                Enhance outreach to at-risk youth and adults.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="page5">
+        <div class="faq-container">
+          <h2 class="faq-title">Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What does Prana-Setu actually detect?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Prana-Setu uses advanced AI models to analyze both text and
+                images from public social media posts, flagging signals that may
+                indicate severe risk of self-harm or acute mental distress.
+                These insights are intended to support clinical teams,
+                helplines, or researchers—not for individual diagnosis or
+                treatment.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Is my data safe and private?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes. Prana-Setu only analyzes publicly available content, never
+                private messages or confidential data. The platform follows
+                strict privacy and ethical guidelines, storing only what is
+                necessary for risk detection and always under secure, audited
+                protocols.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Can Prana-Setu diagnose or treat mental illness?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                No. Prana-Setu is not a diagnostic tool or a replacement for
+                professional therapy or medical care. It is designed to help
+                organizations quickly identify high-risk cases and connect
+                individuals to real support sooner.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Who can use Prana-Setu?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Prana-Setu is built for hospitals, mental health clinics, crisis
+                helplines, and accredited research teams. If you're an
+                institution seeking to strengthen your early-detection and
+                outreach efforts, you're invited to inquire about partnership or
+                pilot programs.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How accurate is the system?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                While our models achieve high sensitivity in identifying
+                concerning patterns, no AI can replace expert human judgment.
+                Prana-Setu provides supporting alerts for further review and is
+                tuned to minimize false positives and unnecessary interventions.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What happens after someone is flagged as 'high risk'?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Flagged cases are forwarded to authorized teams (such as mental
+                health professionals or support staff), who then review and
+                decide on the next steps. Prana-Setu itself does not initiate
+                contact with users or provide crisis services.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What if I or someone I know is in immediate crisis?</h3>
+              <i class="ri-add-line faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Prana-Setu is not a crisis line. In emergency situations, please
+                immediately contact your local helpline or emergency services to
+                get direct help fast.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="full-scr">
+        <div id="full-div1"></div>
+      </div>
+      <div id="page6">
+        <div class="newsletter">
+          <h2 class="newsletter-title">Message Us</h2>
+          <p class="newsletter-subtitle">
+            Join us for a new revolution, where each subscriber is an important
+            part of building our mindful living community.
+          </p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Your email address"
+              class="newsletter-input"
+            />
+            <button class="newsletter-btn">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer">
+      <div class="footer-content">
+        <div class="footer-section footer-brand">
+          <img
+            src="public/Images/logo.svg"
+            alt="Logo"
+            class="footer-logo"
+            height="60px"
+          />
+          <p class="footer-description">
+            Prana-Setu is The Best Online Mental Health Counselling And Health
+            care Website, Connect With Top & Mental Health Experts!
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-heading">PLATFORM</h3>
+          <ul class="footer-links">
+            <li><a href="#">For Providers</a></li>
+            <li><a href="#">For Clinics</a></li>
+            <li><a href="#">For Patients</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-heading">COMPANY</h3>
+          <ul class="footer-links">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Research</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Telehealth Success</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-heading">SUPPORT</h3>
+          <ul class="footer-links">
+            <li><a href="#">Help center</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-heading">GET IN TOUCH</h3>
+          <p class="footer-contact">
+            Questions or feedback? We'd love to hear from you
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-icon"
+              ><i class="ri-instagram-fill"></i
+            ></a>
+            <a href="#" class="social-icon"><i class="ri-twitter-fill"></i></a>
+            <a href="#" class="social-icon"><i class="ri-linkedin-fill"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2025 Prana-Setu by Team Varanasi</p>
+      </div>
+    </div>
+    <script type="x-shader/x-fragment" id="vertShader">
+      precision mediump float;
+      varying vec2 vUv;
+      attribute vec2 a_position;
+      void main() {
+        vUv = .5 * (a_position + 1.);
+        gl_Position = vec4(a_position, 0.0, 1.0);
+      }
+    </script>
+
+    <script type="x-shader/x-fragment" id="fragShader">
+      precision mediump float;
+      varying vec2 vUv;
+      uniform sampler2D u_image_texture;
+      uniform float u_time;
+      uniform float u_ratio;
+      uniform float u_img_ratio;
+      uniform float u_blueish;
+      uniform float u_scale;
+      uniform float u_illumination;
+      uniform float u_surface_distortion;
+      uniform float u_water_distortion;
+
+      vec3 mod289(vec3 x) { return x - floor(x * (1. / 289.)) * 289.; }
+      vec2 mod289(vec2 x) { return x - floor(x * (1. / 289.)) * 289.; }
+      vec3 permute(vec3 x) { return mod289(((x*34.)+1.)*x); }
+      float snoise(vec2 v) {
+        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+        vec2 i = floor(v + dot(v, C.yy));
+        vec2 x0 = v - i + dot(i, C.xx);
+        vec2 i1;
+        i1 = (x0.x > x0.y) ? vec2(1., 0.) : vec2(0., 1.);
+        vec4 x12 = x0.xyxy + C.xxzz;
+        x12.xy -= i1;
+        i = mod289(i);
+        vec3 p = permute(permute(i.y + vec3(0., i1.y, 1.)) + i.x + vec3(0., i1.x, 1.));
+        vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.);
+        m = m*m; m = m*m;
+        vec3 x = 2. * fract(p * C.www) - 1.;
+        vec3 h = abs(x) - 0.5;
+        vec3 ox = floor(x + 0.5);
+        vec3 a0 = x - ox;
+        m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+        vec3 g;
+        g.x = a0.x * x0.x + h.x * x0.y;
+        g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+        return 130. * dot(m, g);
+      }
+
+      mat2 rotate2D(float r) { return mat2(cos(r), sin(r), -sin(r), cos(r)); }
+
+      float surface_noise(vec2 uv, float t, float scale) {
+        vec2 n = vec2(.1);
+        vec2 N = vec2(.1);
+        mat2 m = rotate2D(.5);
+        for (int j = 0; j < 10; j++) {
+          uv *= m; n *= m;
+          vec2 q = uv * scale + float(j) + n + (.5 + .5 * float(j)) * (mod(float(j), 2.) - 1.) * t;
+          n += sin(q);
+          N += cos(q) / scale;
+          scale *= 1.2;
+        }
+        return (N.x + N.y + .1);
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        uv.y = 1. - uv.y;
+        uv.x *= u_ratio;
+        float t = .002 * u_time;
+        vec3 color = vec3(0.);
+        float opacity = 0.;
+        float outer_noise = snoise((.3 + .1 * sin(t)) * uv + vec2(0., .2 * t));
+        vec2 surface_noise_uv = 2. * uv + (outer_noise * .2);
+        float surface_noise = surface_noise(surface_noise_uv, t, u_scale);
+        surface_noise *= pow(uv.y, .3);
+        surface_noise = pow(surface_noise, 2.);
+        vec2 img_uv = vUv;
+        img_uv -= .5;
+        if (u_ratio > u_img_ratio) {
+          img_uv.x = img_uv.x * u_ratio / u_img_ratio;
+        } else {
+          img_uv.y = img_uv.y * u_img_ratio / u_ratio;
+        }
+        float scale_factor = 1.0;
+        img_uv *= scale_factor;
+        img_uv += .5;
+        img_uv.y = 1. - img_uv.y;
+        img_uv += (u_water_distortion * outer_noise);
+        img_uv += (u_surface_distortion * surface_noise);
+        vec4 img = texture2D(u_image_texture, img_uv);
+        img *= (1. + u_illumination * surface_noise);
+        color += img.rgb;
+        color += u_illumination * vec3(1. - u_blueish, 1., 1.) * surface_noise;
+        opacity += img.a;
+        float edge_width = .02;
+        float edge_alpha = smoothstep(0., edge_width, img_uv.x) * smoothstep(1., 1. - edge_width, img_uv.x);
+        edge_alpha *= smoothstep(0., edge_width, img_uv.y) * smoothstep(1., 1. - edge_width, img_uv.y);
+        color *= edge_alpha;
+        opacity *= edge_alpha;
+        gl_FragColor = vec4(color, opacity);
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollTrigger/1.0.6/ScrollTrigger.min.js"></script>
+    <script src="public/js/script.js"></script>
+    <script type="module" src="public/js/water-effect.js"></script>
+  </body>
+</html>

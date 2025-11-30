@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction - Prana-Setu</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #ff9800;
+        --primary-dark: #f57c00;
+        --bg-color: #ffffff;
+        --text-color: #333333;
+        --panel-bg: #f9f9f9;
+        --border-color: #e0e0e0;
+        --danger-color: #d32f2f;
+        --purple: #6c5ce7;
+        --teal: #008b8b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigation */
+      nav {
+        background: linear-gradient(135deg, var(--teal) 0%, #006b6b 100%);
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      nav h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-links button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 0.95rem;
+        padding: 8px 16px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .nav-links button.active {
+        background: white;
+        color: var(--teal);
+      }
+
+      .user-info-btn {
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .user-info-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      /* Container */
+      .container {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+
+      /* Prediction Page */
+      .prediction-header {
+        margin-bottom: 30px;
+      }
+
+      .prediction-header h2 {
+        font-size: 2rem;
+        color: var(--teal);
+        margin-bottom: 10px;
+      }
+
+      .prediction-header p {
+        color: #666;
+        font-size: 1.05rem;
+      }
+
+      .prediction-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .prediction-card {
+        background: white;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .prediction-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        border-color: var(--teal);
+      }
+
+      .prediction-card h3 {
+        margin-top: 0;
+        color: var(--teal);
+        border-bottom: 3px solid var(--panel-bg);
+        padding-bottom: 12px;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 120px;
+        padding: 12px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 15px;
+        resize: vertical;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: border-color 0.3s;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: var(--teal);
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border: 2px dashed var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      input[type="file"]:hover {
+        border-color: var(--teal);
+        background: rgba(0, 139, 139, 0.05);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--teal) 0%, #006b6b 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        width: 100%;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 139, 139, 0.3);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Profile Slider */
+      .profile-slider {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: white;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .profile-slider.active {
+        right: 0;
+      }
+
+      .profile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        z-index: 999;
+      }
+
+      .profile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .profile-header {
+        background: linear-gradient(135deg, var(--purple) 0%, #a29bfe 100%);
+        color: white;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .profile-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+
+      .close-profile {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .close-profile:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+      }
+
+      .profile-content {
+        padding: 30px;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--teal) 0%, #00d4ff 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        margin: 0 auto 20px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .profile-stat {
+        background: var(--panel-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--purple);
+      }
+
+      .profile-stat label {
+        display: block;
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .profile-stat .value {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .profile-stat.credits .value {
+        color: var(--purple);
+        font-size: 2rem;
+      }
+
+      .logout-btn {
+        background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 20px;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+      }
+
+      /* Toast Notifications */
+      @keyframes slideInRight {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideOutRight {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        padding: 16px 24px;
+        background: #333;
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 10000;
+        animation: slideInRight 0.3s ease;
+        max-width: 350px;
+      }
+
+      .toast.success {
+        background: #00c851;
+      }
+      .toast.error {
+        background: #ff4444;
+      }
+      .toast.info {
+        background: var(--purple);
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .profile-slider {
+          width: 100%;
+          right: -100%;
+        }
+
+        .prediction-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h1>
+        <i class="ri-brain-line"></i>
+        Prana-Setu Prediction
+      </h1>
+      <div class="nav-links">
+        <button onclick="goToHome()"><i class="ri-home-line"></i> Home</button>
+        <button class="user-info-btn" onclick="toggleProfile()">
+          <i class="ri-user-line"></i>
+          <span id="navUserName">Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Prediction View -->
+      <div id="view-prediction" class="view active">
+        <div class="prediction-header">
+          <h2><i class="ri-pulse-line"></i> Mental Health Risk Analysis</h2>
+          <p>
+            Analyze social media content to detect potential mental health
+            risks. Each analysis uses 1 credit.
+          </p>
+        </div>
+
+        <div class="prediction-grid">
+          <!-- Text Only -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-file-text-line"></i>
+              Text Analysis
+            </h3>
+            <textarea
+              id="predText"
+              placeholder="Enter post content or message to analyze..."
+            ></textarea>
+            <button class="btn-primary" onclick="submitPrediction('text')">
+              <i class="ri-search-line"></i>
+              Analyze Text
+            </button>
+          </div>
+
+          <!-- Image Only -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-image-line"></i>
+              Image Analysis
+            </h3>
+            <input type="file" id="predImage" accept="image/*" />
+            <button class="btn-primary" onclick="submitPrediction('image')">
+              <i class="ri-search-line"></i>
+              Analyze Image
+            </button>
+          </div>
+
+          <!-- Multimodal -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-file-list-3-line"></i>
+              Combined Analysis
+            </h3>
+            <textarea
+              id="predMultiText"
+              placeholder="Enter text content..."
+            ></textarea>
+            <input type="file" id="predMultiImage" accept="image/*" />
+            <button
+              class="btn-primary"
+              onclick="submitPrediction('multimodal')"
+            >
+              <i class="ri-search-line"></i>
+              Analyze Combined
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Slider -->
+    <div class="profile-overlay" onclick="toggleProfile()"></div>
+    <div class="profile-slider">
+      <div class="profile-header">
+        <h2><i class="ri-user-line"></i> Profile</h2>
+        <button class="close-profile" onclick="toggleProfile()">×</button>
+      </div>
+      <div class="profile-content">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+
+        <div class="profile-stat">
+          <label>Name</label>
+          <div class="value" id="profileName">Loading...</div>
+        </div>
+
+        <div class="profile-stat">
+          <label>Email</label>
+          <div class="value" id="profileEmail">Loading...</div>
+        </div>
+
+        <div class="profile-stat credits">
+          <label><i class="ri-coin-line"></i> Credits Remaining</label>
+          <div class="value" id="profileCredits">0</div>
+        </div>
+
+        <div class="profile-stat">
+          <label><i class="ri-file-chart-line"></i> Total Requests Made</label>
+          <div class="value" id="profileRequests">0</div>
+        </div>
+
+        <div class="profile-stat">
+          <label><i class="ri-calendar-line"></i> Member Since</label>
+          <div class="value" id="profileMemberSince">-</div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+          <i class="ri-logout-box-line"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // API Configuration
+      const API_BASE_URL = "http://localhost:5000/api";
+      let currentUser = null;
+
+      // Check authentication on page load
+      window.addEventListener("DOMContentLoaded", async () => {
+        await checkAuth();
+      });
+
+      async function checkAuth() {
+        const token = localStorage.getItem("token");
+        const userStr = localStorage.getItem("user");
+
+        if (!token || !userStr) {
+          showMessage("Please login to access this page", "error");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+          return;
+        }
+
+        try {
+          // Verify token is still valid
+          const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            currentUser = data.data.user;
+            localStorage.setItem("user", JSON.stringify(currentUser));
+            updateUI();
+          } else {
+            throw new Error("Invalid token");
+          }
+        } catch (error) {
+          console.error("Auth error:", error);
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          showMessage("Session expired. Please login again.", "error");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+        }
+      }
+
+      function updateUI() {
+        if (!currentUser) return;
+
+        // Update nav
+        document.getElementById("navUserName").textContent = currentUser.name;
+
+        // Update profile panel
+        document.getElementById("profileAvatar").textContent = currentUser.name
+          .charAt(0)
+          .toUpperCase();
+        document.getElementById("profileName").textContent = currentUser.name;
+        document.getElementById("profileEmail").textContent = currentUser.email;
+        document.getElementById("profileCredits").textContent =
+          currentUser.credits;
+
+        // Get usage history count
+        fetchUsageHistory();
+      }
+
+      async function fetchUsageHistory() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch(`${API_BASE_URL}/user/usage-history`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const data = await response.json();
+          if (data.success) {
+            document.getElementById("profileRequests").textContent =
+              data.data.usageHistory.length;
+          }
+        } catch (error) {
+          console.error("Error fetching usage history:", error);
+        }
+      }
+
+      async function submitPrediction(type) {
+        if (!currentUser) {
+          showMessage("Please login first", "error");
+          return;
+        }
+
+        if (currentUser.credits < 1) {
+          showMessage(
+            "Insufficient credits! Please purchase more credits to continue.",
+            "error"
+          );
+          return;
+        }
+
+        let inputText = "";
+        let imageFile = null;
+
+        if (type === "text") {
+          inputText = document.getElementById("predText").value.trim();
+          if (!inputText) {
+            showMessage("Please enter text to analyze", "error");
+            return;
+          }
+        } else if (type === "image") {
+          const fileInput = document.getElementById("predImage");
+          if (fileInput.files.length === 0) {
+            showMessage("Please select an image", "error");
+            return;
+          }
+          imageFile = fileInput.files[0];
+        } else if (type === "multimodal") {
+          inputText = document.getElementById("predMultiText").value.trim();
+          const fileInput = document.getElementById("predMultiImage");
+          if (!inputText && fileInput.files.length === 0) {
+            showMessage("Please provide text and/or image", "error");
+            return;
+          }
+          if (fileInput.files.length > 0) {
+            imageFile = fileInput.files[0];
+          }
+        }
+
+        // Disable button and show loading
+        const buttons = document.querySelectorAll(".btn-primary");
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          btn.innerHTML = '<div class="spinner"></div> Analyzing...';
+        });
+
+        try {
+          // Use a credit first
+          const token = localStorage.getItem("token");
+          const creditResponse = await fetch(
+            `${API_BASE_URL}/user/use-credit`,
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                action: `${type}_analysis`,
+                details: inputText
+                  ? inputText.substring(0, 100)
+                  : "Image analysis",
+              }),
+            }
+          );
+
+          const creditData = await creditResponse.json();
+
+          if (!creditData.success) {
+            throw new Error(creditData.message || "Failed to use credit");
+          }
+
+          // Update local credits
+          currentUser.credits = creditData.data.remainingCredits;
+          localStorage.setItem("user", JSON.stringify(currentUser));
+          updateUI();
+
+          // Simulate prediction (replace with actual API call)
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+
+          // Mock score calculation
+          const mockScore = (Math.random() * 0.5 + 0.3).toFixed(2);
+
+          showMessage(
+            `Analysis Complete! Risk Score: ${mockScore} | Credits Remaining: ${currentUser.credits}`,
+            "success"
+          );
+
+          // Clear inputs
+          if (document.getElementById("predText"))
+            document.getElementById("predText").value = "";
+          if (document.getElementById("predMultiText"))
+            document.getElementById("predMultiText").value = "";
+          if (document.getElementById("predImage"))
+            document.getElementById("predImage").value = "";
+          if (document.getElementById("predMultiImage"))
+            document.getElementById("predMultiImage").value = "";
+        } catch (error) {
+          console.error("Prediction error:", error);
+          showMessage(
+            error.message || "Analysis failed. Please try again.",
+            "error"
+          );
+        } finally {
+          // Re-enable buttons
+          buttons.forEach((btn) => {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-search-line"></i> Analyze';
+          });
+        }
+      }
+
+      function toggleProfile() {
+        const slider = document.querySelector(".profile-slider");
+        const overlay = document.querySelector(".profile-overlay");
+        slider.classList.toggle("active");
+        overlay.classList.toggle("active");
+
+        // Update member since date
+        if (currentUser && currentUser.createdAt) {
+          const date = new Date(currentUser.createdAt);
+          document.getElementById("profileMemberSince").textContent =
+            date.toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric",
+            });
+        }
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          localStorage.removeItem("rememberMe");
+          showMessage("Logged out successfully", "success");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1000);
+        }
+      }
+
+      function goToHome() {
+        window.location.href = "index.html";
+      }
+
+      function showMessage(message, type = "info") {
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<i class="ri-${
+          type === "success"
+            ? "check"
+            : type === "error"
+            ? "error-warning"
+            : "information"
+        }-line"></i> ${message}`;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.animation = "slideOutRight 0.3s ease";
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
+    </script>
+  </body>
+</html>

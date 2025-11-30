@@ -1,0 +1,46 @@
+# Large model checkpoints and weights
+ckpts/
+fusion_model/
+*.pth
+*.pt
+*.bin
+*.safetensors
+
+# Pre-computed embeddings
+img_embed/
+img_embed_new/
+text_embed/
+*.npz
+
+# Large datasets
+emotion_images/
+objdec/
+*.zip
+
+# Test files
+example.png
+testtheembeds.py
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+training_logs/

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Prana-Setu</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary-color: #ff9800;
+            --primary-dark: #f57c00;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --panel-bg: #f9f9f9;
+            --border-color: #e0e0e0;
+            --danger-color: #d32f2f;
+            --purple: #6C5CE7;
+            --teal: #008b8b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--teal) 0%, #006b6b 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav h1 { 
+            margin: 0; 
+            font-size: 1.5rem; 
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-links button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links button:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links button.active {
+            background: white;
+            color: var(--teal);
+        }
+
+        .user-info-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .user-info-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Container */
+        .container {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2rem;
+            color: var(--teal);
+        }
+
+        input[type="search"] {
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            width: 350px;
+            font-size: 0.95rem;
+        }
+
+        input[type="search"]:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal) 0%, #006b6b 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 139, 139, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th { 
+            background-color: var(--panel-bg); 
+            font-weight: 600; 
+            color: #555;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { 
+            background-color: #fff3e0; 
+            cursor: pointer; 
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* User Detail */
+        .user-header {
+            background: linear-gradient(135deg, var(--purple) 0%, #A29BFE 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .user-info h2 { margin: 0 0 12px 0; font-size: 1.8rem; }
+        .user-info p { margin: 6px 0; font-size: 0.95rem; opacity: 0.95; }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            min-height: 500px;
+        }
+
+        .timeline-section, .trend-section {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .timeline-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .timeline-meta { 
+            font-size: 0.85rem; 
+            color: #888; 
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .timeline-score { 
+            font-weight: bold; 
+            font-size: 1.2rem;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            border: none;
+            background: none;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover { 
+            color: var(--danger-color); 
+            transform: scale(1.2);
+        }
+
+        /* Prediction Grid */
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .prediction-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .prediction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: var(--teal);
+        }
+
+        .prediction-card h3 { 
+            margin-top: 0; 
+            color: var(--teal); 
+            border-bottom: 3px solid var(--panel-bg); 
+            padding-bottom: 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        textarea { 
+            width: 100%; 
+            height: 120px; 
+            padding: 12px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            resize: vertical;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        textarea:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        select { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 { margin-top: 0; color: var(--teal); }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 6px; 
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 10px 12px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .modal-actions { 
+            display: flex; 
+            justify-content: flex-end; 
+            gap: 12px; 
+            margin-top: 25px; 
+        }
+
+        .btn-cancel {
+            background: none;
+            border: 2px solid #ccc;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #999;
+        }
+
+        /* Profile Slider */
+        .profile-slider {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-slider.active { right: 0; }
+
+        .profile-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .profile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--purple) 0%, #A29BFE 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .profile-header h2 { margin: 0; font-size: 1.5rem; }
+
+        .close-profile {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-profile:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .profile-content {
+            padding: 30px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--teal) 0%, #00D4FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .profile-stat {
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--purple);
+        }
+
+        .profile-stat label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-stat .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .profile-stat.credits .value {
+            color: var(--purple);
+            font-size: 2rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: none;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--teal);
+            color: white;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 16px 24px;
+            background: #333;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.success { background: #00C851; }
+        .toast.error { background: #ff4444; }
+        .toast.info { background: var(--purple); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-slider { width: 100%; right: -100%; }
+            .dashboard-header { flex-direction: column; gap: 15px; align-items: flex-start; }
+            input[type="search"] { width: 100%; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .prediction-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h1 onclick="router.navigate('dashboard')" style="cursor: pointer;">
+        <i class="ri-brain-line"></i>
+        Prana-Setu Dashboard
+    </h1>
+    <div class="nav-links">
+        <button onclick="router.navigate('dashboard')" id="nav-dashboard" class="active">
+            <i class="ri-dashboard-line"></i> Dashboard
+        </button>
+        <button onclick="router.navigate('prediction')" id="nav-prediction">
+            <i class="ri-pulse-line"></i> New Analysis
+        </button>
+        <button class="user-info-btn" onclick="toggleProfile()">
+            <i class="ri-user-line"></i>
+            <span id="navUserName">Profile</span>
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- VIEW: DASHBOARD -->
+    <div id="view-dashboard" class="view active">
+        <div class="dashboard-header">
+            <h2><i class="ri-user-heart-line"></i> Patient Dashboard</h2>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <input type="search" id="userSearch" placeholder="Search by Patient ID or Name..." oninput="app.filterUsers()">
+                <button class="btn-primary" onclick="app.openPatientModal()">
+                    <i class="ri-user-add-line"></i> Add Patient
+                </button>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Analyses</th>
+                    <th>Latest Risk Score</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="userTableBody">
+                <tr><td colspan="7" style="text-align: center; padding: 40px;">Loading patients...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- VIEW: USER DETAIL -->
+    <div id="view-user-detail" class="view">
+        <button class="back-btn" onclick="router.navigate('dashboard')">
+            <i class="ri-arrow-left-line"></i> Back to Dashboard
+        </button>
+        
+        <div class="user-header" id="userDetailHeader">
+            <!-- Injected by JS -->
+        </div>
+
+        <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+            <button class="btn-primary" onclick="app.openAnalysisModal()">
+                <i class="ri-add-line"></i> New Analysis for this Patient
+            </button>
+            <button class="btn-primary" style="background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);" onclick="app.editCurrentPatient()">
+                <i class="ri-edit-line"></i> Edit Patient Info
+            </button>
+        </div>
+
+        <div class="detail-grid">
+            <div class="timeline-section">
+                <h3 style="margin-top:0; color: var(--teal);"><i class="ri-history-line"></i> Analysis History</h3>
+                <div id="timelineList">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+            <div class="trend-section">
+                <h3 style="margin-top:0; color: var(--teal);"><i class="ri-line-chart-line"></i> Risk Trend</h3>
+                <div id="statsContent" style="padding: 20px;">
+                    <!-- Stats will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: PREDICTION -->
+    <div id="view-prediction" class="view">
+        <div style="margin-bottom: 25px;">
+            <h2 style="color: var(--teal); margin-bottom: 10px;">
+                <i class="ri-pulse-line"></i> Quick Analysis (Without Patient Record)
+            </h2>
+            <p style="color: #666; font-size: 1.05rem;">
+                Perform quick analysis without saving to a patient record. Each analysis uses 1 credit.
+            </p>
+        </div>
+
+        <div class="prediction-grid">
+            <!-- Text Only -->
+            <div class="prediction-card">
+                <h3>
+                    <i class="ri-file-text-line"></i>
+                    Text Analysis
+                </h3>
+                <textarea id="predText" placeholder="Enter post content or message to analyze..."></textarea>
+                <button class="btn-primary" onclick="app.submitPrediction('text')">
+                    <i class="ri-search-line"></i> Analyze Text
+                </button>
+            </div>
+
+            <!-- Image Only -->
+            <div class="prediction-card">
+                <h3>
+                    <i class="ri-image-line"></i>
+                    Image Analysis
+                </h3>
+                <input type="file" id="predImage" accept="image/*">
+                <button class="btn-primary" onclick="app.submitPrediction('image')">
+                    <i class="ri-search-line"></i> Analyze Image
+                </button>
+            </div>
+
+            <!-- Multimodal -->
+            <div class="prediction-card">
+                <h3>
+                    <i class="ri-file-list-3-line"></i>
+                    Combined Analysis
+                </h3>
+                <textarea id="predMultiText" placeholder="Enter text content..."></textarea>
+                <input type="file" id="predMultiImage" accept="image/*">
+                <button class="btn-primary" onclick="app.submitPrediction('multimodal')">
+                    <i class="ri-search-line"></i> Analyze Combined
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Patient Modal (Add/Edit) -->
+<div class="modal" id="patientModal">
+    <div class="modal-content">
+        <h2 id="patientModalTitle"><i class="ri-user-add-line"></i> Add New Patient</h2>
+        <form id="patientForm">
+            <div class="form-group">
+                <label>Patient Name *</label>
+                <input type="text" id="patientName" required placeholder="Enter patient name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="patientEmail" placeholder="patient@example.com (optional)">
+            </div>
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="patientAge" min="0" max="150" placeholder="Enter age (optional)">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="patientGender">
+                    <option value="prefer not to say">Prefer not to say</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="patientPhone" placeholder="Phone number (optional)">
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea id="patientNotes" rows="3" placeholder="Additional notes about the patient..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="app.closePatientModal()">Cancel</button>
+                <button type="submit" class="btn-primary" id="savePatientBtn">
+                    <i class="ri-save-line"></i> Save Patient
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Analysis Modal (For specific patient) -->
+<div class="modal" id="analysisModal">
+    <div class="modal-content" style="max-width: 600px;">
+        <h2><i class="ri-pulse-line"></i> New Analysis for <span id="analysisPatientName"></span></h2>
+        <form id="analysisForm">
+            <div class="form-group">
+                <label>Analysis Type *</label>
+                <select id="analysisType" onchange="app.toggleAnalysisInputs()" required>
+                    <option value="">Select analysis type</option>
+                    <option value="text">Text Only</option>
+                    <option value="image">Image Only</option>
+                    <option value="multimodal">Text + Image</option>
+                </select>
+            </div>
+            <div class="form-group" id="analysisTextGroup" style="display:none;">
+                <label>Text Content</label>
+                <textarea id="analysisText" rows="4" placeholder="Enter social media post, message, or text to analyze..."></textarea>
+            </div>
+            <div class="form-group" id="analysisImageGroup" style="display:none;">
+                <label>Upload Image</label>
+                <input type="file" id="analysisImage" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea id="analysisDetails" rows="2" placeholder="Any additional context or observations..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="app.closeAnalysisModal()">Cancel</button>
+                <button type="submit" class="btn-primary" id="runAnalysisBtn">
+                    <i class="ri-search-line"></i> Run Analysis
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Profile Slider -->
+<div class="profile-overlay" onclick="toggleProfile()"></div>
+<div class="profile-slider">
+    <div class="profile-header">
+        <h2><i class="ri-user-line"></i> Profile</h2>
+        <button class="close-profile" onclick="toggleProfile()">×</button>
+    </div>
+    <div class="profile-content">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        
+        <div class="profile-stat">
+            <label>Name</label>
+            <div class="value" id="profileName">Loading...</div>
+        </div>
+
+        <div class="profile-stat">
+            <label>Email</label>
+            <div class="value" id="profileEmail">Loading...</div>
+        </div>
+
+        <div class="profile-stat credits">
+            <label><i class="ri-coin-line"></i> Credits Remaining</label>
+            <div class="value" id="profileCredits">0</div>
+        </div>
+
+        <div class="profile-stat">
+            <label><i class="ri-file-chart-line"></i> Total Requests Made</label>
+            <div class="value" id="profileRequests">0</div>
+        </div>
+
+        <div class="profile-stat">
+            <label><i class="ri-calendar-line"></i> Member Since</label>
+            <div class="value" id="profileMemberSince">-</div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            <i class="ri-logout-box-line"></i> Logout
+        </button>
+    </div>
+</div>
+
+<script>
+    // API Configuration
+    const API_BASE_URL = 'http://localhost:5000/api';
+    let currentUser = null;
+    let allPatients = []; // Store all patients for filtering
+    let currentPatient = null; // Currently viewing/editing patient
+    let editingPatientId = null; // For edit mode
+
+    // Router
+    const router = {
+        navigate: (viewId) => {
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            
+            document.querySelectorAll('.nav-links button').forEach(el => el.classList.remove('active'));
+            const navBtn = document.getElementById(`nav-${viewId}`);
+            if(navBtn) navBtn.classList.add('active');
+
+            if (viewId === 'dashboard') app.renderDashboard();
+            if (viewId === 'prediction') {}
+        }
+    };
+
+    // Check authentication on page load
+    window.addEventListener('DOMContentLoaded', async () => {
+        await checkAuth();
+        app.renderDashboard();
+    });
+
+    async function checkAuth() {
+        const token = localStorage.getItem('token');
+        const userStr = localStorage.getItem('user');
+
+        if (!token || !userStr) {
+            showMessage('Please login to access this page', 'error');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                currentUser = data.data.user;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                updateUI();
+            } else {
+                throw new Error('Invalid token');
+            }
+        } catch (error) {
+            console.error('Auth error:', error);
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            showMessage('Session expired. Please login again.', 'error');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+    }
+
+    function updateUI() {
+        if (!currentUser) return;
+
+        document.getElementById('navUserName').textContent = currentUser.name;
+        document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('profileName').textContent = currentUser.name;
+        document.getElementById('profileEmail').textContent = currentUser.email;
+        document.getElementById('profileCredits').textContent = currentUser.credits;
+        
+        fetchUsageHistory();
+    }
+
+    async function fetchUsageHistory() {
+        try {
+            const token = localStorage.getItem('token');
+            const response = await fetch(`${API_BASE_URL}/user/usage-history`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById('profileRequests').textContent = data.data.usageHistory.length;
+                
+                if (currentUser && currentUser.createdAt) {
+                    const date = new Date(currentUser.createdAt);
+                    document.getElementById('profileMemberSince').textContent = date.toLocaleDateString('en-US', {
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching usage history:', error);
+        }
+    }
+
+    // App Logic
+    const app = {
+        currentDetailUser: null,
+
+        // Dashboard
+        renderDashboard: async () => {
+            const tbody = document.getElementById('userTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Loading users...</td></tr>';
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/user/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error('Failed to load user data');
+                }
+
+                // For now, show only current user (you can expand this to show all users if admin)
+                allUsers = [data.data.user];
+                app.displayUsers(allUsers);
+
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = '<tr><td colspan="6" style="color:red; text-align: center; padding: 40px;">Error loading data. Please ensure the server is running.</td></tr>';
+            }
+        },
+
+        displayUsers: (users) => {
+            const tbody = document.getElementById('userTableBody');
+            const filter = document.getElementById('userSearch').value.toLowerCase();
+
+            tbody.innerHTML = '';
+
+            const filteredUsers = users.filter(user => 
+                user.name.toLowerCase().includes(filter) || 
+                user.email.toLowerCase().includes(filter) ||
+                user.id.toString().includes(filter)
+            );
+
+            if (filteredUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #999;">No users found.</td></tr>';
+                return;
+            }
+
+            filteredUsers.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${user.id.toString().slice(-6)}</strong></td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td><span style="background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%); color: white; padding: 4px 12px; border-radius: 12px; font-weight: 600;">${user.credits} credits</span></td>
+                    <td>${user.usageHistory ? user.usageHistory.length : 0} submissions</td>
+                    <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'N/A'}</td>
+                `;
+                tr.onclick = () => app.openUserDetail(user);
+                tbody.appendChild(tr);
+            });
+        },
+
+        filterUsers: () => {
+            app.displayUsers(allUsers);
+        },
+
+        // User Detail
+        openUserDetail: async (user) => {
+            try {
+                app.currentDetailUser = user;
+
+                const header = document.getElementById('userDetailHeader');
+                header.innerHTML = `
+                    <div class="user-info">
+                        <h2>${user.name} <small style="font-size:0.6em; opacity:0.8;">(ID: ${user.id.toString().slice(-8)})</small></h2>
+                        <p><strong><i class="ri-mail-line"></i> Email:</strong> ${user.email}</p>
+                        <p><strong><i class="ri-coin-line"></i> Credits:</strong> ${user.credits}</p>
+                        <p><strong><i class="ri-shield-check-line"></i> Role:</strong> ${user.role}</p>
+                    </div>
+                `;
+
+                await app.renderTimeline(user.id);
+                router.navigate('user-detail');
+            } catch (err) {
+                showMessage("Error loading user details: " + err.message, 'error');
+            }
+        },
+
+        renderTimeline: async (userId) => {
+            const list = document.getElementById('timelineList');
+            const statsContent = document.getElementById('statsContent');
+            list.innerHTML = '<p style="text-align: center; color: #999;">Loading history...</p>';
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/user/usage-history`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                const history = data.success ? data.data.usageHistory : [];
+
+                list.innerHTML = '';
+                statsContent.innerHTML = '';
+
+                if (history.length === 0) {
+                    list.innerHTML = '<p style="color:#999; text-align:center;">No activity history found.</p>';
+                    statsContent.innerHTML = '<p style="color:#999; text-align:center;">No statistics available.</p>';
+                    return;
+                }
+
+                // Display timeline
+                history.forEach(item => {
+                    const timelineItem = document.createElement('div');
+                    timelineItem.className = 'timeline-item';
+                    
+                    timelineItem.innerHTML = `
+                        <div class="timeline-meta">
+                            ${new Date(item.timestamp).toLocaleString()} • ${item.action.toUpperCase()}
+                        </div>
+                        <div style="margin-top: 8px;">
+                            <strong>Action:</strong> ${item.action}<br>
+                            <strong>Credits Used:</strong> ${item.creditsUsed}<br>
+                            ${item.details ? `<strong>Details:</strong> ${item.details}` : ''}
+                        </div>
+                    `;
+                    list.appendChild(timelineItem);
+                });
+
+                // Display stats
+                const totalCreditsUsed = history.reduce((sum, item) => sum + item.creditsUsed, 0);
+                const actionCounts = {};
+                history.forEach(item => {
+                    actionCounts[item.action] = (actionCounts[item.action] || 0) + 1;
+                });
+
+                let statsHTML = `
+                    <div style="background: var(--panel-bg); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; color: var(--teal);">Total Statistics</h4>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Total Requests:</strong> ${history.length}</p>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Total Credits Used:</strong> ${totalCreditsUsed}</p>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Credits Remaining:</strong> ${currentUser.credits}</p>
+                    </div>
+                    <div style="background: var(--panel-bg); padding: 20px; border-radius: 8px;">
+                        <h4 style="margin: 0 0 10px 0; color: var(--teal);">Activity Breakdown</h4>
+                `;
+
+                for (const [action, count] of Object.entries(actionCounts)) {
+                    statsHTML += `<p style="margin: 5px 0;"><strong>${action}:</strong> ${count} times</p>`;
+                }
+
+                statsHTML += '</div>';
+                statsContent.innerHTML = statsHTML;
+
+            } catch (error) {
+                console.error('Error fetching timeline:', error);
+                list.innerHTML = '<p style="color:red; text-align:center;">Error loading history.</p>';
+            }
+        },
+
+        // Prediction
+        submitPrediction: async (type) => {
+            if (!currentUser) {
+                showMessage('Please login first', 'error');
+                return;
+            }
+
+            if (currentUser.credits < 1) {
+                showMessage('Insufficient credits! Please purchase more credits to continue.', 'error');
+                return;
+            }
+
+            let inputText = '';
+            let imageFile = null;
+
+            if (type === 'text') {
+                inputText = document.getElementById('predText').value.trim();
+                if (!inputText) {
+                    showMessage('Please enter text to analyze', 'error');
+                    return;
+                }
+            } else if (type === 'image') {
+                const fileInput = document.getElementById('predImage');
+                if (fileInput.files.length === 0) {
+                    showMessage('Please select an image', 'error');
+                    return;
+                }
+                imageFile = fileInput.files[0];
+            } else if (type === 'multimodal') {
+                inputText = document.getElementById('predMultiText').value.trim();
+                const fileInput = document.getElementById('predMultiImage');
+                if (!inputText && fileInput.files.length === 0) {
+                    showMessage('Please provide text and/or image', 'error');
+                    return;
+                }
+                if (fileInput.files.length > 0) {
+                    imageFile = fileInput.files[0];
+                }
+            }
+
+            const buttons = document.querySelectorAll('.btn-primary');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.innerHTML = '<div class="spinner"></div> Analyzing...';
+            });
+
+            try {
+                const token = localStorage.getItem('token');
+                const creditResponse = await fetch(`${API_BASE_URL}/user/use-credit`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: `${type}_analysis`,
+                        details: inputText ? inputText.substring(0, 100) : 'Image analysis'
+                    })
+                });
+
+                const creditData = await creditResponse.json();
+
+                if (!creditData.success) {
+                    throw new Error(creditData.message || 'Failed to use credit');
+                }
+
+                currentUser.credits = creditData.data.remainingCredits;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                updateUI();
+
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                const mockScore = (Math.random() * 0.5 + 0.3).toFixed(2);
+
+                showMessage(`Analysis Complete! Risk Score: ${mockScore} | Credits Remaining: ${currentUser.credits}`, 'success');
+
+                if (document.getElementById('predText')) document.getElementById('predText').value = '';
+                if (document.getElementById('predMultiText')) document.getElementById('predMultiText').value = '';
+                if (document.getElementById('predImage')) document.getElementById('predImage').value = '';
+                if (document.getElementById('predMultiImage')) document.getElementById('predMultiImage').value = '';
+
+            } catch (error) {
+                console.error('Prediction error:', error);
+                showMessage(error.message || 'Analysis failed. Please try again.', 'error');
+            } finally {
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="ri-search-line"></i> Analyze';
+                });
+            }
+        }
+    };
+
+    function toggleProfile() {
+        const slider = document.querySelector('.profile-slider');
+        const overlay = document.querySelector('.profile-overlay');
+        slider.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('rememberMe');
+            showMessage('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+    }
+
+    function showMessage(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<i class="ri-${type === 'success' ? 'check' : type === 'error' ? 'error-warning' : 'information'}-line"></i> ${message}`;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+</script>
+
+</body>
+</html>

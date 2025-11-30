@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Prana-Setu</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: Futura;
+        src: url(Futura-Bold.ttf);
+      }
+
+      @font-face {
+        font-family: Style;
+        src: url(Japanese.ttf);
+      }
+
+      @font-face {
+        font-family: Gilroy;
+        src: url(Gilroy-Medium.ttf);
+      }
+
+      :root {
+        --primary-color: #ff9800;
+        --primary-dark: #f57c00;
+        --bg-color: #ffffff;
+        --text-color: #333333;
+        --panel-bg: #f9f9f9;
+        --border-color: #e0e0e0;
+        --danger-color: #d32f2f;
+        --purple: #6c5ce7;
+        --teal: #008b8b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigation */
+      nav {
+        color: rgb(0, 0, 0);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .nav-links button {
+        font-family: Gilroy;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #006b6b;
+        color: rgb(0, 0, 0);
+        font-size: 0.95rem;
+        padding: 12px 16px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .nav-links button.active {
+        background: white;
+        color: var(--teal);
+      }
+
+      .user-info-btn {
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: #006b6b;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .user-info-btn .navUserName {
+        color: #008b8b;
+      }
+
+      .user-info-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      /* Container */
+      .container {
+        flex: 1;
+        padding: 30px;
+        margin-bottom: 30px;
+        overflow-y: auto;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+
+      /* Dashboard */
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .dashboard-header h2 {
+        font-size: 2rem;
+        color: var(--teal);
+      }
+
+      input[type="search"] {
+        padding: 12px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        width: 350px;
+        font-size: 0.95rem;
+      }
+
+      input[type="search"]:focus {
+        outline: none;
+        border-color: var(--teal);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--teal) 0%, #006b6b 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 139, 139, 0.3);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      th {
+        background-color: var(--panel-bg);
+        font-weight: 600;
+        color: #555;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+
+      tr:hover {
+        background-color: #fff3e0;
+        cursor: pointer;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* User Detail */
+      .user-header {
+        background: linear-gradient(135deg, var(--purple) 0%, #a29bfe 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+      }
+
+      .user-info h2 {
+        margin: 0 0 12px 0;
+        font-size: 1.8rem;
+      }
+      .user-info p {
+        margin: 6px 0;
+        font-size: 0.95rem;
+        opacity: 0.95;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+        min-height: 500px;
+      }
+
+      .timeline-section,
+      .trend-section {
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 25px;
+        background: white;
+        overflow-y: auto;
+      }
+
+      .timeline-item {
+        border-left: 4px solid var(--primary-color);
+        padding-left: 20px;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .timeline-meta {
+        font-size: 0.85rem;
+        color: #888;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .timeline-score {
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .delete-btn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #999;
+        cursor: pointer;
+        font-size: 1.1rem;
+        border: none;
+        background: none;
+        padding: 5px 10px;
+        transition: all 0.3s;
+      }
+
+      .delete-btn:hover {
+        color: var(--danger-color);
+        transform: scale(1.2);
+      }
+
+      /* Prediction Grid */
+      .prediction-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+      }
+
+      .prediction-card {
+        background: white;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .prediction-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        border-color: var(--teal);
+      }
+
+      .prediction-card h3 {
+        margin-top: 0;
+        color: var(--teal);
+        border-bottom: 3px solid var(--panel-bg);
+        padding-bottom: 12px;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 120px;
+        padding: 12px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 15px;
+        resize: vertical;
+        font-family: inherit;
+        font-size: 0.95rem;
+      }
+
+      textarea:focus,
+      input[type="file"]:focus {
+        outline: none;
+        border-color: var(--teal);
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border: 2px dashed var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 15px;
+        cursor: pointer;
+      }
+
+      select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        width: 450px;
+        max-width: 90%;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-content h2 {
+        margin-top: 0;
+        color: var(--teal);
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #555;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 2px solid var(--border-color);
+        border-radius: 6px;
+        font-family: inherit;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--teal);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .btn-cancel {
+        background: none;
+        border: 2px solid #ccc;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-cancel:hover {
+        background: #f5f5f5;
+        border-color: #999;
+      }
+
+      .action-btn {
+        background: none;
+        border: none;
+        color: var(--teal);
+        cursor: pointer;
+        font-size: 1.1rem;
+        padding: 5px 8px;
+        transition: all 0.3s;
+        border-radius: 4px;
+      }
+
+      .action-btn:hover {
+        background: rgba(0, 139, 139, 0.1);
+        transform: scale(1.1);
+      }
+
+      .action-btn.delete {
+        color: var(--danger-color);
+      }
+
+      .action-btn.delete:hover {
+        background: rgba(211, 47, 47, 0.1);
+      }
+
+      .risk-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .risk-low {
+        background: #4caf50;
+        color: white;
+      }
+
+      .risk-medium {
+        background: #ff9800;
+        color: white;
+      }
+
+      .risk-high {
+        background: #f44336;
+        color: white;
+      }
+
+      /* Profile Slider */
+      .profile-slider {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background: white;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .profile-slider.active {
+        right: 0;
+      }
+
+      .profile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        z-index: 999;
+      }
+
+      .profile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .profile-header {
+        background: linear-gradient(135deg, var(--purple) 0%, #a29bfe 100%);
+        color: white;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .profile-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+
+      .close-profile {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .close-profile:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+      }
+
+      .profile-content {
+        padding: 30px;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--teal) 0%, #00d4ff 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        margin: 0 auto 20px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .profile-stat {
+        background: var(--panel-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--purple);
+      }
+
+      .profile-stat label {
+        display: block;
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .profile-stat .value {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .profile-stat.credits .value {
+        color: var(--purple);
+        font-size: 2rem;
+      }
+
+      .logout-btn {
+        background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 20px;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+      }
+
+      /* Back Button */
+      .back-btn {
+        background: none;
+        border: 2px solid var(--teal);
+        color: var(--teal);
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+      }
+
+      .back-btn:hover {
+        background: var(--teal);
+        color: white;
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Toast */
+      @keyframes slideInRight {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        padding: 16px 24px;
+        background: #333;
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 10000;
+        animation: slideInRight 0.3s ease;
+      }
+
+      .toast.success {
+        background: #00c851;
+      }
+      .toast.error {
+        background: #ff4444;
+      }
+      .toast.info {
+        background: var(--purple);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .profile-slider {
+          width: 100%;
+          right: -100%;
+        }
+        .dashboard-header {
+          flex-direction: column;
+          gap: 15px;
+          align-items: flex-start;
+        }
+        input[type="search"] {
+          width: 100%;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .prediction-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <img src="public/Images/logo.svg" alt="" height="68px" />
+      <div class="nav-links">
+        <button
+          onclick="router.navigate('dashboard')"
+          id="nav-dashboard"
+          class="active"
+        >
+          <i class="ri-dashboard-line"></i> Dashboard
+        </button>
+        <button class="user-info-btn" onclick="toggleProfile()">
+          <i class="ri-user-line"></i>
+          <span id="navUserName">Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- VIEW: DASHBOARD -->
+      <div id="view-dashboard" class="view active">
+        <div class="dashboard-header">
+          <h2><i class="ri-user-heart-line"></i> Patient Dashboard</h2>
+          <div style="display: flex; gap: 15px; align-items: center">
+            <input
+              type="search"
+              id="userSearch"
+              placeholder="Search by Patient ID or Name..."
+              oninput="app.filterUsers()"
+            />
+            <button class="btn-primary" onclick="app.openPatientModal()">
+              <i class="ri-user-add-line"></i> Add Patient
+            </button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Patient ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Analyses</th>
+              <th>Latest Risk Score</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 40px">
+                Loading patients...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- VIEW: USER DETAIL -->
+      <div id="view-user-detail" class="view">
+        <button class="back-btn" onclick="router.navigate('dashboard')">
+          <i class="ri-arrow-left-line"></i> Back to Dashboard
+        </button>
+
+        <div class="user-header" id="userDetailHeader">
+          <!-- Injected by JS -->
+        </div>
+
+        <div style="margin-bottom: 20px; display: flex; gap: 10px">
+          <button class="btn-primary" onclick="router.navigate('prediction')">
+            <i class="ri-add-line"></i> New Analysis for this Patient
+          </button>
+          <button
+            class="btn-primary"
+            style="
+              background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            "
+            onclick="app.editCurrentPatient()"
+          >
+            <i class="ri-edit-line"></i> Edit Patient Info
+          </button>
+        </div>
+
+        <div class="detail-grid">
+          <div class="timeline-section">
+            <h3 style="margin-top: 0; color: var(--teal)">
+              <i class="ri-history-line"></i> Analysis History
+            </h3>
+            <div id="timelineList">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+          <div class="trend-section">
+            <h3 style="margin-top: 0; color: var(--teal)">
+              <i class="ri-line-chart-line"></i> Risk Trend Graph
+            </h3>
+            <div id="riskTrendGraph" style="padding: 20px">
+              <!-- Risk trend graph will be shown here -->
+            </div>
+            <div
+              id="statsContent"
+              style="
+                padding: 20px;
+                border-top: 2px solid var(--border-color);
+                margin-top: 20px;
+              "
+            >
+              <!-- Stats will be shown here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: PREDICTION -->
+      <div id="view-prediction" class="view">
+        <button
+          class="back-btn"
+          onclick="router.navigate('dashboard')"
+          style="margin-bottom: 20px"
+        >
+          <i class="ri-arrow-left-line"></i> Back to Dashboard
+        </button>
+
+        <div style="margin-bottom: 25px">
+          <h2 style="color: var(--teal); margin-bottom: 10px">
+            <i class="ri-pulse-line"></i> Mental Health Risk Analysis
+          </h2>
+          <p style="color: #666; font-size: 1.05rem">
+            Analyze patient data to detect potential mental health risks. Each
+            analysis uses 0.04 credits.
+          </p>
+        </div>
+
+        <div
+          style="
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+          "
+        >
+          <label
+            style="
+              display: block;
+              font-weight: 600;
+              margin-bottom: 10px;
+              color: #555;
+            "
+          >
+            <i class="ri-user-heart-line"></i> Select Patient *
+          </label>
+          <select
+            id="patientSelect"
+            style="
+              width: 100%;
+              padding: 12px;
+              border: 2px solid var(--border-color);
+              border-radius: 8px;
+              font-size: 1rem;
+              margin-bottom: 10px;
+            "
+          >
+            <option value="">-- Choose a patient --</option>
+          </select>
+          <p style="color: #666; font-size: 0.9rem; margin: 0">
+            Analysis results will be saved to the selected patient's record.
+          </p>
+        </div>
+
+        <div class="prediction-grid">
+          <!-- Text Only -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-file-text-line"></i>
+              Text Analysis
+            </h3>
+            <textarea
+              id="predText"
+              placeholder="Enter post content or message to analyze..."
+            ></textarea>
+            <button class="btn-primary" onclick="app.submitPrediction('text')">
+              <i class="ri-flask-line"></i> Run Analysis
+            </button>
+          </div>
+
+          <!-- Image Only -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-image-line"></i>
+              Image Analysis
+            </h3>
+            <input type="file" id="predImage" accept="image/*" />
+            <button class="btn-primary" onclick="app.submitPrediction('image')">
+              <i class="ri-flask-line"></i> Run Analysis
+            </button>
+          </div>
+
+          <!-- Multimodal -->
+          <div class="prediction-card">
+            <h3>
+              <i class="ri-file-list-3-line"></i>
+              Combined Analysis
+            </h3>
+            <textarea
+              id="predMultiText"
+              placeholder="Enter text content..."
+            ></textarea>
+            <input type="file" id="predMultiImage" accept="image/*" />
+            <button
+              class="btn-primary"
+              onclick="app.submitPrediction('multimodal')"
+            >
+              <i class="ri-flask-line"></i> Run Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient Modal (Add/Edit) -->
+    <div class="modal" id="patientModal">
+      <div class="modal-content">
+        <h2 id="patientModalTitle">
+          <i class="ri-user-add-line"></i> Add New Patient
+        </h2>
+        <form id="patientForm">
+          <div class="form-group">
+            <label>Patient Name *</label>
+            <input
+              type="text"
+              id="patientName"
+              required
+              placeholder="Enter patient name"
+            />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              id="patientEmail"
+              placeholder="patient@example.com (optional)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input
+              type="number"
+              id="patientAge"
+              min="0"
+              max="150"
+              placeholder="Enter age (optional)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="patientGender">
+              <option value="prefer not to say">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input
+              type="tel"
+              id="patientPhone"
+              placeholder="Phone number (optional)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea
+              id="patientNotes"
+              rows="3"
+              placeholder="Additional notes about the patient..."
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="app.closePatientModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary" id="savePatientBtn">
+              <i class="ri-save-line"></i> Save Patient
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div class="modal" id="imageViewerModal">
+      <div class="modal-content" style="max-width: 90%; max-height: 90vh">
+        <h2 style="margin-bottom: 20px">
+          <i class="ri-image-line"></i> Analysis Image
+        </h2>
+        <div style="text-align: center; overflow: auto; max-height: 70vh">
+          <img
+            id="viewerImage"
+            src=""
+            alt="Analysis Image"
+            style="
+              max-width: 100%;
+              height: auto;
+              border-radius: 8px;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            "
+          />
+        </div>
+        <div class="modal-actions" style="margin-top: 20px">
+          <button
+            type="button"
+            class="btn-primary"
+            onclick="app.closeImageViewer()"
+          >
+            <i class="ri-close-line"></i> Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Psychology Analysis Modal -->
+    <div class="modal" id="psychologyModal">
+      <div
+        class="modal-content"
+        style="max-width: 700px; max-height: 90vh; overflow-y: auto"
+      >
+        <h2 style="margin-bottom: 20px; color: #6c5ce7">
+          <i class="ri-lightbulb-line"></i> Psychology Analysis
+        </h2>
+        <div
+          id="psychologyContent"
+          style="line-height: 1.8; color: #333; font-size: 1.05rem"
+        >
+          <div style="text-align: center; padding: 40px">
+            <div
+              class="spinner"
+              style="
+                margin: 0 auto 20px;
+                width: 40px;
+                height: 40px;
+                border-width: 4px;
+              "
+            ></div>
+            <p style="color: #666">Generating personalized analysis...</p>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top: 20px">
+          <button
+            type="button"
+            class="btn-primary"
+            onclick="app.closePsychologyModal()"
+          >
+            <i class="ri-close-line"></i> Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis Modal (For specific patient) -->
+    <div class="modal" id="analysisModal">
+      <div class="modal-content" style="max-width: 600px">
+        <h2>
+          <i class="ri-pulse-line"></i> New Analysis for
+          <span id="analysisPatientName"></span>
+        </h2>
+        <form id="analysisForm">
+          <div class="form-group">
+            <label>Analysis Type *</label>
+            <select
+              id="analysisType"
+              onchange="app.toggleAnalysisInputs()"
+              required
+            >
+              <option value="">Select analysis type</option>
+              <option value="text">Text Only</option>
+              <option value="image">Image Only</option>
+              <option value="multimodal">Text + Image</option>
+            </select>
+          </div>
+          <div class="form-group" id="analysisTextGroup" style="display: none">
+            <label>Text Content</label>
+            <textarea
+              id="analysisText"
+              rows="4"
+              placeholder="Enter social media post, message, or text to analyze..."
+            ></textarea>
+          </div>
+          <div class="form-group" id="analysisImageGroup" style="display: none">
+            <label>Upload Image</label>
+            <input type="file" id="analysisImage" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea
+              id="analysisDetails"
+              rows="2"
+              placeholder="Any additional context or observations..."
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="app.closeAnalysisModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary" id="runAnalysisBtn">
+              <i class="ri-search-line"></i> Run Analysis
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Slider -->
+    <div class="profile-overlay" onclick="toggleProfile()"></div>
+    <div class="profile-slider">
+      <div class="profile-header">
+        <h2><i class="ri-user-line"></i> Profile</h2>
+        <button class="close-profile" onclick="toggleProfile()">×</button>
+      </div>
+      <div class="profile-content">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+
+        <div class="profile-stat">
+          <label>Name</label>
+          <div class="value" id="profileName">Loading...</div>
+        </div>
+
+        <div class="profile-stat">
+          <label>Email</label>
+          <div class="value" id="profileEmail">Loading...</div>
+        </div>
+
+        <div class="profile-stat credits">
+          <label><i class="ri-coin-line"></i> Credits Remaining</label>
+          <div class="value" id="profileCredits">0</div>
+        </div>
+
+        <div class="profile-stat">
+          <label><i class="ri-file-chart-line"></i> Total Requests Made</label>
+          <div class="value" id="profileRequests">0</div>
+        </div>
+
+        <div class="profile-stat">
+          <label><i class="ri-calendar-line"></i> Member Since</label>
+          <div class="value" id="profileMemberSince">-</div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+          <i class="ri-logout-box-line"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // API Configuration
+      const API_BASE_URL = "http://localhost:5000/api";
+      let currentUser = null;
+      let allPatients = []; // Store all patients for filtering
+      let currentPatient = null; // Currently viewing/editing patient
+      let editingPatientId = null; // For edit mode
+
+      // Router
+      const router = {
+        navigate: (viewId) => {
+          document
+            .querySelectorAll(".view")
+            .forEach((el) => el.classList.remove("active"));
+          document.getElementById(`view-${viewId}`).classList.add("active");
+
+          document
+            .querySelectorAll(".nav-links button")
+            .forEach((el) => el.classList.remove("active"));
+          const navBtn = document.getElementById(`nav-${viewId}`);
+          if (navBtn) navBtn.classList.add("active");
+
+          if (viewId === "dashboard") app.renderDashboard();
+          if (viewId === "prediction") {
+            app.loadPatientSelect();
+            // If coming from patient detail, pre-select that patient
+            if (currentPatient) {
+              setTimeout(() => {
+                const select = document.getElementById("patientSelect");
+                if (select) select.value = currentPatient._id;
+              }, 100);
+            }
+          }
+        },
+      };
+
+      // Check authentication on page load
+      window.addEventListener("DOMContentLoaded", async () => {
+        await checkAuth();
+        app.renderDashboard();
+      });
+
+      async function checkAuth() {
+        const token = localStorage.getItem("token");
+        const userStr = localStorage.getItem("user");
+
+        if (!token || !userStr) {
+          showMessage("Please login to access this page", "error");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            currentUser = data.data.user;
+            localStorage.setItem("user", JSON.stringify(currentUser));
+            updateUI();
+          } else {
+            throw new Error("Invalid token");
+          }
+        } catch (error) {
+          console.error("Auth error:", error);
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          showMessage("Session expired. Please login again.", "error");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+        }
+      }
+
+      function updateUI() {
+        if (!currentUser) return;
+
+        document.getElementById("navUserName").textContent = currentUser.name;
+        document.getElementById("profileAvatar").textContent = currentUser.name
+          .charAt(0)
+          .toUpperCase();
+        document.getElementById("profileName").textContent = currentUser.name;
+        document.getElementById("profileEmail").textContent = currentUser.email;
+        document.getElementById("profileCredits").textContent =
+          currentUser.credits;
+
+        fetchUsageHistory();
+      }
+
+      async function fetchUsageHistory() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch(`${API_BASE_URL}/user/usage-history`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+
+          const data = await response.json();
+          if (data.success) {
+            document.getElementById("profileRequests").textContent =
+              data.data.usageHistory.length;
+
+            if (currentUser && currentUser.createdAt) {
+              const date = new Date(currentUser.createdAt);
+              document.getElementById("profileMemberSince").textContent =
+                date.toLocaleDateString("en-US", {
+                  month: "long",
+                  year: "numeric",
+                });
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching usage history:", error);
+        }
+      }
+
+      // App Logic
+      const app = {
+        currentDetailUser: null,
+
+        // Dashboard - Load all patients
+        renderDashboard: async () => {
+          const tbody = document.getElementById("userTableBody");
+          tbody.innerHTML =
+            '<tr><td colspan="7" style="text-align: center; padding: 40px;">Loading patients...</td></tr>';
+
+          try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(`${API_BASE_URL}/patient/all`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+
+            const data = await response.json();
+
+            if (!data.success) {
+              throw new Error("Failed to load patients");
+            }
+
+            allPatients = data.data.patients;
+            app.displayUsers(allPatients);
+          } catch (err) {
+            console.error(err);
+            tbody.innerHTML =
+              '<tr><td colspan="7" style="color:red; text-align: center; padding: 40px;">Error loading patients. Please ensure the server is running.</td></tr>';
+          }
+        },
+
+        displayUsers: (patients) => {
+          const tbody = document.getElementById("userTableBody");
+          const filter = document
+            .getElementById("userSearch")
+            .value.toLowerCase();
+
+          tbody.innerHTML = "";
+
+          const filteredPatients = patients.filter(
+            (patient) =>
+              patient.name.toLowerCase().includes(filter) ||
+              (patient.email && patient.email.toLowerCase().includes(filter)) ||
+              patient._id.toString().includes(filter)
+          );
+
+          if (filteredPatients.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="7" style="text-align: center; padding: 40px; color: #999;">No patients found. Click "Add Patient" to get started.</td></tr>';
+            return;
+          }
+
+          filteredPatients.forEach((patient) => {
+            const riskScore = patient.latestRiskScore || 0;
+            let riskClass = "risk-low";
+            if (riskScore > 0.7) riskClass = "risk-high";
+            else if (riskScore > 0.4) riskClass = "risk-medium";
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                    <td><strong>#${patient._id
+                      .toString()
+                      .slice(-6)}</strong></td>
+                    <td>${patient.name}</td>
+                    <td>${patient.email || "N/A"}</td>
+                    <td>${patient.age || "N/A"}</td>
+                    <td>${patient.totalAnalyses || 0}</td>
+                    <td><span class="risk-badge ${riskClass}">${riskScore.toFixed(
+              2
+            )}</span></td>
+                    <td>
+                        <button class="action-btn" onclick="event.stopPropagation(); app.openUserDetail('${
+                          patient._id
+                        }')" title="View Details">
+                            <i class="ri-eye-line"></i>
+                        </button>
+                        <button class="action-btn" onclick="event.stopPropagation(); app.editPatient('${
+                          patient._id
+                        }')" title="Edit">
+                            <i class="ri-edit-line"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="event.stopPropagation(); app.deletePatient('${
+                          patient._id
+                        }', '${patient.name}')" title="Delete">
+                            <i class="ri-delete-bin-line"></i>
+                        </button>
+                    </td>
+                `;
+            tr.onclick = () => app.openUserDetail(patient._id);
+            tbody.appendChild(tr);
+          });
+        },
+
+        filterUsers: () => {
+          app.displayUsers(allPatients);
+        },
+
+        // Load patient dropdown for analysis
+        loadPatientSelect: async () => {
+          const select = document.getElementById("patientSelect");
+          if (!select) return;
+
+          select.innerHTML = '<option value="">-- Choose a patient --</option>';
+
+          allPatients.forEach((patient) => {
+            const option = document.createElement("option");
+            option.value = patient._id;
+            option.textContent = `${patient.name} - Age: ${
+              patient.age || "N/A"
+            } - Analyses: ${patient.totalAnalyses || 0}`;
+            select.appendChild(option);
+          });
+        },
+
+        // Load patient dropdown for analysis
+        loadPatientSelect: async () => {
+          const select = document.getElementById("patientSelect");
+          if (!select) return;
+
+          select.innerHTML = '<option value="">-- Choose a patient --</option>';
+
+          allPatients.forEach((patient) => {
+            const option = document.createElement("option");
+            option.value = patient._id;
+            option.textContent = `${patient.name} - Age: ${
+              patient.age || "N/A"
+            } - Analyses: ${patient.totalAnalyses || 0}`;
+            select.appendChild(option);
+          });
+        }, // User Detail
+        openUserDetail: async (patientId) => {
+          try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(
+              `${API_BASE_URL}/patient/${patientId}`,
+              {
+                headers: { Authorization: `Bearer ${token}` },
+              }
+            );
+
+            const data = await response.json();
+
+            if (!data.success) {
+              throw new Error("Patient not found");
+            }
+
+            const patient = data.data.patient;
+            currentPatient = patient;
+
+            const header = document.getElementById("userDetailHeader");
+            header.innerHTML = `
+                    <div class="user-info">
+                        <h2>${
+                          patient.name
+                        } <small style="font-size:0.6em; opacity:0.8;">(ID: ${patient._id
+              .toString()
+              .slice(-8)})</small></h2>
+                        <p><strong><i class="ri-mail-line"></i> Email:</strong> ${
+                          patient.email || "N/A"
+                        }</p>
+                        <p><strong><i class="ri-user-line"></i> Age:</strong> ${
+                          patient.age || "N/A"
+                        } | <strong>Gender:</strong> ${
+              patient.gender || "N/A"
+            }</p>
+                        <p><strong><i class="ri-phone-line"></i> Phone:</strong> ${
+                          patient.phone || "N/A"
+                        }</p>
+                        ${
+                          patient.notes
+                            ? `<p><strong><i class="ri-file-text-line"></i> Notes:</strong> ${patient.notes}</p>`
+                            : ""
+                        }
+                    </div>
+                `;
+
+            await app.renderTimeline(patient);
+            router.navigate("user-detail");
+          } catch (err) {
+            showMessage(
+              "Error loading patient details: " + err.message,
+              "error"
+            );
+          }
+        },
+
+        renderTimeline: async (patient) => {
+          const list = document.getElementById("timelineList");
+          const statsContent = document.getElementById("statsContent");
+          list.innerHTML =
+            '<p style="text-align: center; color: #999;">Loading analyses...</p>';
+
+          try {
+            const analyses = patient.analyses || [];
+
+            list.innerHTML = "";
+            statsContent.innerHTML = "";
+
+            if (analyses.length === 0) {
+              list.innerHTML =
+                '<p style="color:#999; text-align:center;">No analyses found. Click "New Analysis for this Patient" button to add one.</p>';
+              statsContent.innerHTML =
+                '<p style="color:#999; text-align:center;">No statistics available yet.</p>';
+              return;
+            }
+
+            // Display timeline (reverse to show newest first)
+            [...analyses].reverse().forEach((item, index) => {
+              const timelineItem = document.createElement("div");
+              timelineItem.className = "timeline-item";
+
+              const riskClass =
+                item.riskScore > 0.7
+                  ? "risk-high"
+                  : item.riskScore > 0.4
+                  ? "risk-medium"
+                  : "risk-low";
+
+              timelineItem.innerHTML = `
+                        <button class="delete-btn" onclick="app.deleteAnalysis('${
+                          patient._id
+                        }', '${item._id}')" title="Delete Analysis">
+                            <i class="ri-delete-bin-line"></i>
+                        </button>
+                        <div class="timeline-meta">
+                            ${new Date(
+                              item.timestamp
+                            ).toLocaleString()} • ${item.type.toUpperCase()} ANALYSIS
+                        </div>
+                        <div style="margin-top: 8px;">
+                            <div><span class="risk-badge ${riskClass}" style="display: inline-block; margin-bottom: 8px;">Risk Score: ${
+                item.riskScore?.toFixed(2) || "N/A"
+              }</span></div>
+                            ${
+                              item.inputText
+                                ? `<p style="margin: 5px 0;"><strong>Text:</strong> ${item.inputText.substring(
+                                    0,
+                                    150
+                                  )}${
+                                    item.inputText.length > 150 ? "..." : ""
+                                  }</p>`
+                                : ""
+                            }
+                            ${
+                              item.result
+                                ? `<p style="margin: 5px 0;"><strong>Result:</strong> ${item.result}</p>`
+                                : ""
+                            }
+                            ${
+                              item.details
+                                ? `<p style="margin: 5px 0;"><strong>Notes:</strong> ${item.details}</p>`
+                                : ""
+                            }
+                            ${
+                              item.imageData
+                                ? `<button class="btn-primary" onclick="app.openImageViewer(\`${item.imageData}\`)" style="margin-top: 10px; padding: 8px 16px; font-size: 0.9rem;">
+                                    <i class="ri-image-line"></i> View Image
+                                  </button>`
+                                : item.imagePath
+                                ? `<p style="margin: 5px 0; color: #999;"><em>Image: ${item.imagePath} (no preview available - run new analysis)</em></p>`
+                                : ""
+                            }
+                            ${
+                              item.inputText
+                                ? `<button class="btn-primary" onclick="app.getPsychologyAnalysis('${
+                                    patient._id
+                                  }', '${item._id}', \`${item.inputText
+                                    .replace(/`/g, "\\`")
+                                    .replace(/\$/g, "\\$")}\`, ${
+                                    item.riskScore
+                                  })" style="margin-top: 10px; padding: 8px 16px; font-size: 0.9rem; background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);">
+                                    <i class="ri-lightbulb-line"></i> Get My Analysis
+                                  </button>`
+                                : ""
+                            }
+                        </div>
+                    `;
+              list.appendChild(timelineItem);
+            });
+
+            // Display stats
+            const avgRisk =
+              analyses.length > 0
+                ? (
+                    analyses.reduce(
+                      (sum, item) => sum + (item.riskScore || 0),
+                      0
+                    ) / analyses.length
+                  ).toFixed(2)
+                : 0;
+
+            const typeCounts = {};
+            analyses.forEach((item) => {
+              typeCounts[item.type] = (typeCounts[item.type] || 0) + 1;
+            });
+
+            const highRiskCount = analyses.filter(
+              (a) => a.riskScore > 0.7
+            ).length;
+            const mediumRiskCount = analyses.filter(
+              (a) => a.riskScore > 0.4 && a.riskScore <= 0.7
+            ).length;
+            const lowRiskCount = analyses.filter(
+              (a) => a.riskScore <= 0.4
+            ).length;
+
+            // Render Risk Trend Graph
+            const graphDiv = document.getElementById("riskTrendGraph");
+            if (analyses.length === 0) {
+              graphDiv.innerHTML =
+                '<p style="text-align: center; color: #999; padding: 40px;">No analyses yet. Run an analysis to see trends.</p>';
+            } else {
+              // Sort analyses by timestamp
+              const sortedAnalyses = [...analyses].sort(
+                (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+              );
+
+              const width = 700;
+              const height = 300;
+              const padding = { top: 30, right: 30, bottom: 50, left: 60 };
+              const chartWidth = width - padding.left - padding.right;
+              const chartHeight = height - padding.top - padding.bottom;
+
+              // Create SVG
+              let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="max-width: 100%; background: var(--panel-bg); border-radius: 8px;">`;
+
+              // Grid lines and axis
+              const gridColor = "#333";
+              const axisColor = "#555";
+
+              // Y-axis grid (0.0 to 1.0)
+              for (let i = 0; i <= 10; i++) {
+                const y = padding.top + (chartHeight / 10) * i;
+                const value = (1.0 - i * 0.1).toFixed(1);
+                svg += `<line x1="${padding.left}" y1="${y}" x2="${
+                  width - padding.right
+                }" y2="${y}" stroke="${gridColor}" stroke-width="1" opacity="0.3"/>`;
+                svg += `<text x="${padding.left - 10}" y="${
+                  y + 5
+                }" fill="#999" text-anchor="end" font-size="12">${value}</text>`;
+              }
+
+              // X-axis grid (time points)
+              const maxPoints = Math.min(sortedAnalyses.length, 10);
+              const step =
+                sortedAnalyses.length > 1
+                  ? chartWidth / (sortedAnalyses.length - 1)
+                  : 0;
+
+              // Plot line and points
+              let pathD = "";
+              let points = [];
+
+              sortedAnalyses.forEach((analysis, idx) => {
+                const x =
+                  padding.left +
+                  (sortedAnalyses.length > 1
+                    ? (idx / (sortedAnalyses.length - 1)) * chartWidth
+                    : chartWidth / 2);
+                const y =
+                  padding.top + chartHeight - analysis.riskScore * chartHeight;
+
+                points.push({
+                  x,
+                  y,
+                  risk: analysis.riskScore,
+                  date: new Date(analysis.timestamp),
+                  type: analysis.type,
+                });
+
+                if (idx === 0) {
+                  pathD += `M ${x} ${y}`;
+                } else {
+                  pathD += ` L ${x} ${y}`;
+                }
+              });
+
+              // Draw line
+              svg += `<path d="${pathD}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+              // Draw points with color coding
+              points.forEach((point, idx) => {
+                let color = "#4CAF50"; // Low
+                if (point.risk > 0.7) color = "#F44336"; // High
+                else if (point.risk > 0.4) color = "#FF9800"; // Medium
+
+                svg += `<circle cx="${point.x}" cy="${
+                  point.y
+                }" r="6" fill="${color}" stroke="#fff" stroke-width="2">
+                  <title>Analysis ${idx + 1}
+Date: ${point.date.toLocaleDateString()}
+Risk: ${point.risk.toFixed(2)}
+Type: ${point.type}</title>
+                </circle>`;
+              });
+
+              // Axes
+              svg += `<line x1="${padding.left}" y1="${padding.top}" x2="${
+                padding.left
+              }" y2="${
+                height - padding.bottom
+              }" stroke="${axisColor}" stroke-width="2"/>`;
+              svg += `<line x1="${padding.left}" y1="${
+                height - padding.bottom
+              }" x2="${width - padding.right}" y2="${
+                height - padding.bottom
+              }" stroke="${axisColor}" stroke-width="2"/>`;
+
+              // Labels
+              svg += `<text x="${width / 2}" y="${
+                height - 10
+              }" fill="#999" text-anchor="middle" font-size="14" font-weight="bold">Analysis Timeline</text>`;
+              svg += `<text x="20" y="${
+                height / 2
+              }" fill="#999" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90, 20, ${
+                height / 2
+              })">Risk Score</text>`;
+
+              // Legend
+              const legendX = width - padding.right - 120;
+              const legendY = padding.top + 10;
+              svg += `<rect x="${legendX}" y="${legendY}" width="12" height="12" fill="#F44336"/>`;
+              svg += `<text x="${legendX + 18}" y="${
+                legendY + 10
+              }" fill="#999" font-size="11">High (&gt;0.7)</text>`;
+              svg += `<rect x="${legendX}" y="${
+                legendY + 20
+              }" width="12" height="12" fill="#FF9800"/>`;
+              svg += `<text x="${legendX + 18}" y="${
+                legendY + 30
+              }" fill="#999" font-size="11">Medium (0.4-0.7)</text>`;
+              svg += `<rect x="${legendX}" y="${
+                legendY + 40
+              }" width="12" height="12" fill="#4CAF50"/>`;
+              svg += `<text x="${legendX + 18}" y="${
+                legendY + 50
+              }" fill="#999" font-size="11">Low (&lt;0.4)</text>`;
+
+              svg += "</svg>";
+
+              graphDiv.innerHTML = svg;
+            }
+
+            let statsHTML = `
+                    <div style="background: var(--panel-bg); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; color: var(--teal);">Analysis Statistics</h4>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Total Analyses:</strong> ${
+                          analyses.length
+                        }</p>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Average Risk Score:</strong> ${avgRisk}</p>
+                        <p style="font-size: 1.1rem; margin: 5px 0;"><strong>Latest Risk:</strong> ${
+                          patient.latestRiskScore?.toFixed(2) || "N/A"
+                        }</p>
+                    </div>
+                    <div style="background: var(--panel-bg); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; color: var(--teal);">Risk Distribution</h4>
+                        <p style="margin: 5px 0;"><span class="risk-badge risk-high" style="display: inline-block; width: 60px; text-align: center;">High</span> ${highRiskCount} analyses</p>
+                        <p style="margin: 5px 0;"><span class="risk-badge risk-medium" style="display: inline-block; width: 60px; text-align: center;">Medium</span> ${mediumRiskCount} analyses</p>
+                        <p style="margin: 5px 0;"><span class="risk-badge risk-low" style="display: inline-block; width: 60px; text-align: center;">Low</span> ${lowRiskCount} analyses</p>
+                    </div>
+                    <div style="background: var(--panel-bg); padding: 20px; border-radius: 8px;">
+                        <h4 style="margin: 0 0 10px 0; color: var(--teal);">Analysis Types</h4>
+                `;
+
+            for (const [type, count] of Object.entries(typeCounts)) {
+              statsHTML += `<p style="margin: 5px 0;"><strong>${
+                type.charAt(0).toUpperCase() + type.slice(1)
+              }:</strong> ${count} times</p>`;
+            }
+
+            statsHTML += "</div>";
+            statsContent.innerHTML = statsHTML;
+          } catch (error) {
+            console.error("Error fetching timeline:", error);
+            list.innerHTML =
+              '<p style="color:red; text-align:center;">Error loading analyses.</p>';
+          }
+        },
+
+        // Patient Modal Management
+        openPatientModal: (patientId = null) => {
+          editingPatientId = patientId;
+          const modal = document.getElementById("patientModal");
+          const form = document.getElementById("patientForm");
+          const title = document.getElementById("patientModalTitle");
+
+          form.reset();
+
+          if (patientId) {
+            title.innerHTML = '<i class="ri-edit-line"></i> Edit Patient';
+            const patient = allPatients.find((p) => p._id === patientId);
+            if (patient) {
+              document.getElementById("patientName").value = patient.name || "";
+              document.getElementById("patientEmail").value =
+                patient.email || "";
+              document.getElementById("patientAge").value = patient.age || "";
+              document.getElementById("patientGender").value =
+                patient.gender || "prefer not to say";
+              document.getElementById("patientPhone").value =
+                patient.phone || "";
+              document.getElementById("patientNotes").value =
+                patient.notes || "";
+            }
+          } else {
+            title.innerHTML =
+              '<i class="ri-user-add-line"></i> Add New Patient';
+          }
+
+          modal.classList.add("active");
+        },
+
+        closePatientModal: () => {
+          document.getElementById("patientModal").classList.remove("active");
+          editingPatientId = null;
+        },
+
+        openImageViewer: (imageData) => {
+          const modal = document.getElementById("imageViewerModal");
+          const img = document.getElementById("viewerImage");
+          img.src = imageData;
+          modal.classList.add("active");
+        },
+
+        closeImageViewer: () => {
+          document
+            .getElementById("imageViewerModal")
+            .classList.remove("active");
+        },
+
+        getPsychologyAnalysis: async (
+          patientId,
+          analysisId,
+          text,
+          riskScore
+        ) => {
+          const modal = document.getElementById("psychologyModal");
+          const content = document.getElementById("psychologyContent");
+
+          // Show modal with loading state
+          content.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+              <div class="spinner" style="margin: 0 auto 20px; width: 40px; height: 40px; border-width: 4px;"></div>
+              <p style="color: #666;">Generating personalized analysis...</p>
+            </div>
+          `;
+          modal.classList.add("active");
+
+          try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(
+              `${API_BASE_URL}/analysis/psychology-help`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  text: text,
+                  riskScore: parseFloat(riskScore),
+                }),
+              }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+              const riskBadgeClass =
+                data.data.riskLevel === "HIGH"
+                  ? "risk-high"
+                  : data.data.riskLevel === "MEDIUM"
+                  ? "risk-medium"
+                  : "risk-low";
+
+              content.innerHTML = `
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <span class="risk-badge ${riskBadgeClass}">Risk Level: ${
+                data.data.riskLevel
+              }</span>
+                    <span style="color: #666; font-size: 0.95rem;">Score: ${data.data.riskScore.toFixed(
+                      2
+                    )}</span>
+                  </div>
+                  <p style="margin: 0; color: #666; font-size: 0.95rem;"><strong>Your input:</strong> "${text.substring(
+                    0,
+                    200
+                  )}${text.length > 200 ? "..." : ""}"</p>
+                </div>
+                <div style="white-space: pre-wrap; line-height: 1.8;">${
+                  data.data.analysis
+                }</div>
+                <div style="margin-top: 25px; padding: 15px; background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 4px;">
+                  <p style="margin: 0; font-size: 0.95rem;"><strong>Important:</strong> This is AI-generated guidance and not a substitute for professional mental health care. If you're in crisis, please contact a mental health professional or crisis hotline immediately.</p>
+                </div>
+              `;
+            } else {
+              throw new Error(data.message || "Failed to generate analysis");
+            }
+          } catch (error) {
+            console.error("Psychology analysis error:", error);
+            content.innerHTML = `
+              <div style="text-align: center; padding: 40px; color: #d32f2f;">
+                <i class="ri-error-warning-line" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <p><strong>Failed to generate analysis</strong></p>
+                <p style="font-size: 0.9rem; color: #666;">${error.message}</p>
+              </div>
+            `;
+          }
+        },
+
+        closePsychologyModal: () => {
+          document.getElementById("psychologyModal").classList.remove("active");
+        },
+
+        editPatient: (patientId) => {
+          app.openPatientModal(patientId);
+        },
+
+        editCurrentPatient: () => {
+          if (currentPatient) {
+            app.openPatientModal(currentPatient._id);
+          }
+        },
+
+        deletePatient: async (patientId, patientName) => {
+          if (
+            !confirm(
+              `Are you sure you want to delete patient "${patientName}"? This will remove all their analysis history.`
+            )
+          ) {
+            return;
+          }
+
+          try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(
+              `${API_BASE_URL}/patient/delete/${patientId}`,
+              {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+              }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+              showMessage("Patient deleted successfully", "success");
+              app.renderDashboard();
+            } else {
+              throw new Error(data.message);
+            }
+          } catch (error) {
+            showMessage("Error deleting patient: " + error.message, "error");
+          }
+        },
+
+        deleteAnalysis: async (patientId, analysisId) => {
+          if (!confirm("Are you sure you want to delete this analysis?")) {
+            return;
+          }
+
+          try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(
+              `${API_BASE_URL}/patient/${patientId}/analysis/${analysisId}`,
+              {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+              }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+              showMessage("Analysis deleted successfully", "success");
+              app.openUserDetail(patientId); // Refresh the view
+            } else {
+              throw new Error(data.message);
+            }
+          } catch (error) {
+            showMessage("Error deleting analysis: " + error.message, "error");
+          }
+        },
+
+        // Analysis Modal Management
+        openAnalysisModal: () => {
+          if (!currentPatient) {
+            showMessage("No patient selected", "error");
+            return;
+          }
+
+          const modal = document.getElementById("analysisModal");
+          const form = document.getElementById("analysisForm");
+
+          form.reset();
+          document.getElementById("analysisPatientName").textContent =
+            currentPatient.name;
+          document.getElementById("analysisTextGroup").style.display = "none";
+          document.getElementById("analysisImageGroup").style.display = "none";
+
+          modal.classList.add("active");
+        },
+
+        closeAnalysisModal: () => {
+          document.getElementById("analysisModal").classList.remove("active");
+        },
+
+        toggleAnalysisInputs: () => {
+          const type = document.getElementById("analysisType").value;
+          const textGroup = document.getElementById("analysisTextGroup");
+          const imageGroup = document.getElementById("analysisImageGroup");
+
+          textGroup.style.display =
+            type === "text" || type === "multimodal" ? "block" : "none";
+          imageGroup.style.display =
+            type === "image" || type === "multimodal" ? "block" : "none";
+        },
+
+        // Prediction
+        submitPrediction: async (type) => {
+          if (!currentUser) {
+            showMessage("Please login first", "error");
+            return;
+          }
+
+          const selectedPatientId =
+            document.getElementById("patientSelect")?.value;
+          if (!selectedPatientId) {
+            showMessage("Please select a patient first", "error");
+            return;
+          }
+
+          if (currentUser.credits < 0.04) {
+            showMessage(
+              "Insufficient credits! You need at least 0.04 credits.",
+              "error"
+            );
+            return;
+          }
+
+          let inputText = "";
+          let imageFile = null;
+
+          if (type === "text") {
+            inputText = document.getElementById("predText").value.trim();
+            if (!inputText) {
+              showMessage("Please enter text to analyze", "error");
+              return;
+            }
+          } else if (type === "image") {
+            const fileInput = document.getElementById("predImage");
+            if (fileInput.files.length === 0) {
+              showMessage("Please select an image", "error");
+              return;
+            }
+            imageFile = fileInput.files[0];
+          } else if (type === "multimodal") {
+            inputText = document.getElementById("predMultiText").value.trim();
+            const fileInput = document.getElementById("predMultiImage");
+            if (!inputText && fileInput.files.length === 0) {
+              showMessage("Please provide text and/or image", "error");
+              return;
+            }
+            if (fileInput.files.length > 0) {
+              imageFile = fileInput.files[0];
+            }
+          }
+
+          const buttons = document.querySelectorAll(".btn-primary");
+          buttons.forEach((btn) => {
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Analyzing...';
+          });
+
+          try {
+            const token = localStorage.getItem("token");
+
+            // Convert image to base64 if present
+            let imageData = "";
+            if (imageFile) {
+              imageData = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(imageFile);
+              });
+              console.log("Image converted to base64, size:", imageData.length);
+            }
+
+            // Call actual prediction API
+            const PREDICTION_API = "http://localhost:8000";
+            let predictionResult;
+
+            try {
+              if (type === "text") {
+                // Text-only prediction
+                const formData = new FormData();
+                formData.append("text", inputText);
+
+                const predResponse = await fetch(
+                  `${PREDICTION_API}/predict/text`,
+                  {
+                    method: "POST",
+                    body: formData,
+                  }
+                );
+                predictionResult = await predResponse.json();
+              } else if (type === "image") {
+                // Image-only prediction
+                const formData = new FormData();
+                formData.append("image", imageFile);
+
+                const predResponse = await fetch(
+                  `${PREDICTION_API}/predict/image`,
+                  {
+                    method: "POST",
+                    body: formData,
+                  }
+                );
+                predictionResult = await predResponse.json();
+              } else if (type === "multimodal") {
+                // Multimodal prediction
+                const formData = new FormData();
+                if (inputText) formData.append("text", inputText);
+                if (imageFile) formData.append("image", imageFile);
+
+                const predResponse = await fetch(
+                  `${PREDICTION_API}/predict/multimodal`,
+                  {
+                    method: "POST",
+                    body: formData,
+                  }
+                );
+                predictionResult = await predResponse.json();
+              }
+
+              console.log("Prediction result:", predictionResult);
+            } catch (apiError) {
+              console.error("Prediction API error:", apiError);
+              // Fallback to mock if API fails
+              showMessage(
+                "Prediction API unavailable, using mock data",
+                "info"
+              );
+              predictionResult = {
+                risk_score: parseFloat((Math.random() * 0.6 + 0.2).toFixed(2)),
+                risk_category: null,
+              };
+            }
+
+            const riskScore =
+              predictionResult.risk_score || predictionResult.risk_score === 0
+                ? predictionResult.risk_score
+                : parseFloat((Math.random() * 0.6 + 0.2).toFixed(2));
+
+            // Save analysis to patient record
+            const analysisResponse = await fetch(
+              `${API_BASE_URL}/patient/${selectedPatientId}/analysis`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  type,
+                  inputText,
+                  imagePath: imageFile ? imageFile.name : "",
+                  imageData: imageData || "",
+                  riskScore: parseFloat(riskScore.toFixed(2)),
+                  result: `Analysis completed with ${
+                    riskScore > 0.7
+                      ? "HIGH"
+                      : riskScore > 0.4
+                      ? "MEDIUM"
+                      : "LOW"
+                  } risk`,
+                  details:
+                    predictionResult.risk_category ||
+                    (inputText
+                      ? inputText.substring(0, 100)
+                      : "Image analysis"),
+                }),
+              }
+            );
+
+            const analysisData = await analysisResponse.json();
+
+            if (!analysisData.success) {
+              throw new Error(
+                analysisData.message || "Failed to save analysis"
+              );
+            }
+
+            currentUser.credits = analysisData.data.remainingCredits;
+            localStorage.setItem("user", JSON.stringify(currentUser));
+            updateUI();
+
+            const selectedPatient = allPatients.find(
+              (p) => p._id === selectedPatientId
+            );
+            showMessage(
+              `Analysis Complete! Risk Score: ${riskScore.toFixed(
+                2
+              )} | Patient: ${
+                selectedPatient?.name || "Unknown"
+              } | Credits Remaining: ${analysisData.data.remainingCredits.toFixed(
+                2
+              )}`,
+              "success"
+            );
+
+            if (document.getElementById("predText"))
+              document.getElementById("predText").value = "";
+            if (document.getElementById("predMultiText"))
+              document.getElementById("predMultiText").value = "";
+            if (document.getElementById("predImage"))
+              document.getElementById("predImage").value = "";
+            if (document.getElementById("predMultiImage"))
+              document.getElementById("predMultiImage").value = "";
+
+            // Refresh patient list to show updated analysis count
+            await app.renderDashboard();
+          } catch (error) {
+            console.error("Prediction error:", error);
+            showMessage(
+              error.message || "Analysis failed. Please try again.",
+              "error"
+            );
+          } finally {
+            buttons.forEach((btn) => {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="ri-flask-line"></i> Run Analysis';
+            });
+          }
+        },
+      };
+
+      // Patient Form Submit
+      document
+        .getElementById("patientForm")
+        ?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("patientName").value.trim();
+          const email = document.getElementById("patientEmail").value.trim();
+          const age = document.getElementById("patientAge").value;
+          const gender = document.getElementById("patientGender").value;
+          const phone = document.getElementById("patientPhone").value.trim();
+          const notes = document.getElementById("patientNotes").value.trim();
+
+          if (!name) {
+            showMessage("Patient name is required", "error");
+            return;
+          }
+
+          const btn = document.getElementById("savePatientBtn");
+          btn.disabled = true;
+          btn.innerHTML = '<div class="spinner"></div> Saving...';
+
+          try {
+            const token = localStorage.getItem("token");
+            const url = editingPatientId
+              ? `${API_BASE_URL}/patient/update/${editingPatientId}`
+              : `${API_BASE_URL}/patient/create`;
+
+            const method = editingPatientId ? "PUT" : "POST";
+
+            const response = await fetch(url, {
+              method,
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ name, email, age, gender, phone, notes }),
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+              showMessage(
+                editingPatientId
+                  ? "Patient updated successfully"
+                  : "Patient added successfully",
+                "success"
+              );
+              app.closePatientModal();
+              app.renderDashboard();
+
+              // If editing current patient in detail view, refresh it
+              if (
+                editingPatientId &&
+                currentPatient &&
+                currentPatient._id === editingPatientId
+              ) {
+                setTimeout(() => app.openUserDetail(editingPatientId), 500);
+              }
+            } else {
+              throw new Error(data.message);
+            }
+          } catch (error) {
+            showMessage("Error saving patient: " + error.message, "error");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-save-line"></i> Save Patient';
+          }
+        });
+
+      // Analysis Form Submit
+      document
+        .getElementById("analysisForm")
+        ?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          if (!currentPatient) {
+            showMessage("No patient selected", "error");
+            return;
+          }
+
+          if (currentUser.credits < 1) {
+            showMessage(
+              "Insufficient credits! You have 0 credits remaining.",
+              "error"
+            );
+            return;
+          }
+
+          const type = document.getElementById("analysisType").value;
+          const inputText = document
+            .getElementById("analysisText")
+            .value.trim();
+          const imageFile = document.getElementById("analysisImage").files[0];
+          const details = document
+            .getElementById("analysisDetails")
+            .value.trim();
+
+          if (!type) {
+            showMessage("Please select analysis type", "error");
+            return;
+          }
+
+          if (type === "text" && !inputText) {
+            showMessage("Please enter text to analyze", "error");
+            return;
+          }
+
+          if (type === "image" && !imageFile) {
+            showMessage("Please select an image", "error");
+            return;
+          }
+
+          const btn = document.getElementById("runAnalysisBtn");
+          btn.disabled = true;
+          btn.innerHTML = '<div class="spinner"></div> Analyzing...';
+
+          try {
+            const token = localStorage.getItem("token");
+
+            // Simulate analysis (replace with actual ML model call)
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+            const mockRiskScore = (Math.random() * 0.6 + 0.2).toFixed(2);
+
+            const response = await fetch(
+              `${API_BASE_URL}/patient/${currentPatient._id}/analysis`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  type,
+                  inputText,
+                  imagePath: imageFile ? imageFile.name : "",
+                  riskScore: parseFloat(mockRiskScore),
+                  result: `Analysis completed with ${
+                    mockRiskScore > 0.7
+                      ? "HIGH"
+                      : mockRiskScore > 0.4
+                      ? "MEDIUM"
+                      : "LOW"
+                  } risk`,
+                  details,
+                }),
+              }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+              currentUser.credits = data.data.remainingCredits;
+              localStorage.setItem("user", JSON.stringify(currentUser));
+              updateUI();
+
+              showMessage(
+                `Analysis Complete! Risk Score: ${mockRiskScore} | Credits Remaining: ${data.data.remainingCredits}`,
+                "success"
+              );
+              app.closeAnalysisModal();
+              app.openUserDetail(currentPatient._id); // Refresh the patient detail view
+            } else {
+              throw new Error(data.message);
+            }
+          } catch (error) {
+            showMessage("Error running analysis: " + error.message, "error");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-search-line"></i> Run Analysis';
+          }
+        });
+
+      function toggleProfile() {
+        const slider = document.querySelector(".profile-slider");
+        const overlay = document.querySelector(".profile-overlay");
+        slider.classList.toggle("active");
+        overlay.classList.toggle("active");
+      }
+
+      function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          localStorage.removeItem("rememberMe");
+          showMessage("Logged out successfully", "success");
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1000);
+        }
+      }
+
+      function showMessage(message, type = "info") {
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<i class="ri-${
+          type === "success"
+            ? "check"
+            : type === "error"
+            ? "error-warning"
+            : "information"
+        }-line"></i> ${message}`;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.animation = "slideOutRight 0.3s ease";
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
+    </script>
+  </body>
+</html>
